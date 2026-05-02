@@ -1,2 +1,102 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# --------------------------
+# 1. Standard Text Files
+# Force LF line ending in repo, auto normalize
+# --------------------------
+# Java / Kotlin / Go / C / C++
+*.java      text eol=lf
+*.kt        text eol=lf
+*.go        text eol=lf
+*.c         text eol=lf
+*.cpp       text eol=lf
+*.h         text eol=lf
+*.hpp       text eol=lf
+
+# Python
+*.py        text eol=lf
+*.pyi       text eol=lf
+*.pyx       text eol=lf
+*.pxd       text eol=lf
+Pipfile     text eol=lf
+requirements.txt text eol=lf
+pyproject.toml text eol=lf
+
+# Rust
+*.rs        text eol=lf
+Cargo.toml  text eol=lf
+Cargo.lock  text eol=lf
+
+# JavaScript / TypeScript / Vue / React
+*.js        text eol=lf
+*.ts        text eol=lf
+*.jsx       text eol=lf
+*.tsx       text eol=lf
+*.vue       text eol=lf
+
+# Web Style
+*.css       text eol=lf
+*.scss      text eol=lf
+*.less      text eol=lf
+*.html      text eol=lf
+
+# Config Files
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.toml      text eol=lf
+*.ini       text eol=lf
+*.conf      text eol=lf
+
+# Docs & Scripts
+*.md        text eol=lf
+*.txt       text eol=lf
+*.sh        text eol=lf
+*.sql       text eol=lf
+*.bash      text eol=lf
+*.zsh       text eol=lf
+
+# --------------------------
+# 2. Binary Files (No line conversion)
+# Prevent damage & useless diff
+# --------------------------
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.bmp       binary
+*.tiff      binary
+*.svg       binary
+*.ico       binary
+
+*.zip       binary
+*.rar       binary
+*.7z        binary
+*.tar       binary
+*.gz        binary
+*.xz        binary
+
+*.exe       binary
+*.dll       binary
+*.so        binary
+*.dylib     binary
+*.bin       binary
+
+*.pdf       binary
+*.psd       binary
+*.woff      binary
+*.woff2     binary
+*.ttf       binary
+*.otf       binary
+
+# --------------------------
+# 3. Custom Merge Strategy
+# Reduce conflict frequency
+# --------------------------
+CHANGELOG.md merge=union
+LICENSE      merge=union
+.gitignore   merge=union
+
+# --------------------------
+# 4. Exclude diff for special files
+# --------------------------
+*.min.js    -diff
+*.min.css   -diff
